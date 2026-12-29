@@ -13,7 +13,8 @@ import {
   limit,
   startAfter,
   endBefore,
-  limitToLast
+  limitToLast,
+  deleteDoc
 } from "firebase/firestore";
 
 const db = getFirestore();
@@ -287,3 +288,34 @@ export const getEmployeeWorkedDetailNotpaid = async (formData) => {
 };
 
 
+export const deleteEmployeeDailyDetails = async (
+  employeeDailyDetailsId
+) => {
+  try {
+    if (!employeeDailyDetailsId) {
+      throw new Error(
+        "Employee daily detail ID is required"
+      );
+    }
+
+    const employeeDailyDetailsRef = doc(
+      db,
+      "employeeDailyDetails",
+      employeeDailyDetailsId
+    );
+
+    await deleteDoc(employeeDailyDetailsRef);
+
+    return {
+      success: true,
+      id: employeeDailyDetailsId,
+    };
+  } catch (error) {
+    console.error(
+      "Error deleting employeeDailyDetails:",
+      error.message
+    );
+
+    throw error;
+  }
+};

@@ -453,7 +453,7 @@ const CreatePayment = () => {
           const expData = {
             date: formattedDate,
             type: "Salaray",
-            des: "Employee Salaray",
+            des: empData.firstName + " - " + "Employee Salary",
             amount: actualPayment,
             status: "A",
             createdBy: user?.displayName || user?.email || user?.uid || "System",
